@@ -31,8 +31,20 @@ jobs:
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
               --title "Grabbit $TAG" \
               --notes "See the assets below to download and install this version."
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
-            --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -n1)
+          # A new release can take a few seconds to show up in the API. An
+          # empty id would make tauri-action build but silently skip every
+          # upload, so wait for it and fail if it never appears.
+          id=""
+          for attempt in $(seq 1 10); do
+            id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId 2>/dev/null || true)
+            [ -n "$id" ] && break
+            echo "Release $TAG not visible yet (attempt $attempt); retrying…"
+            sleep 3
+          done
+          if [ -z "$id" ]; then
+            echo "::error::Couldn't find the id of release $TAG"
+            exit 1
+          fi
           echo "release-id=$id" >> "$GITHUB_OUTPUT"
 
   build:
