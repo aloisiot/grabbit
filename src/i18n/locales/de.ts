@@ -40,7 +40,7 @@ export const de: Messages = {
     addedOne: (title) => `„${title}“ wurde zur Warteschlange hinzugefügt.`,
     addedMany: (n, title) => `${plural(n, { one: "# Eintrag", other: "# Einträge" })} aus „${title}“ zur Warteschlange hinzugefügt.`,
     emptyTitle: "Füge einen Link ein, um loszulegen",
-    emptyBody: "YouTube und Hunderte weitere Seiten. Videos, Playlists und Kanäle funktionieren.",
+    emptyBody: "YouTube und Hunderte weitere Seiten. Videos, Playlists und Kanäle funktionieren. Füge mehrere Links ein, einen pro Zeile, um alle auf einmal zu laden.",
     upTo: (h) => `bis ${h}p`,
     oneVideo: "1 Video",
     download: "Herunterladen",
@@ -56,6 +56,10 @@ export const de: Messages = {
     noMatch: (q) => `Kein Titel passt zu „${q}“.`,
     nothingSelected: "Nichts ausgewählt",
     items: (n) => plural(n, { one: "# Eintrag", other: "# Einträge" }),
+    links: (n) => plural(n, { one: "# Link", other: "# Links" }),
+    linksRead: (done, total) => `${done} von ${total} gelesen`,
+    playlist: "Playlist",
+    addedBatch: (n) => `${plural(n, { one: "# Eintrag", other: "# Einträge" })} zur Warteschlange hinzugefügt.`,
   },
 
   options: {

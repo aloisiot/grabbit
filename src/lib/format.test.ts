@@ -6,7 +6,9 @@ import {
   formatEta,
   formatSpeed,
   heightLabel,
+  forEachLimit,
   looksLikeUrl,
+  parseLinks,
   pickHeight,
 } from "./format";
 
@@ -72,5 +74,32 @@ describe("misc", () => {
     expect(looksLikeUrl("  http://youtu.be/abc ")).toBe(true);
     expect(looksLikeUrl("not a link")).toBe(false);
     expect(looksLikeUrl("ftp://x.y")).toBe(false);
+  });
+});
+
+describe("parseLinks", () => {
+  it("splits on line breaks, trims, drops blanks and duplicates", () => {
+    expect(parseLinks("  https://a.com/1 \r\n\nhttps://b.com/2\nhttps://a.com/1\n  ")).toEqual(["https://a.com/1", "https://b.com/2"]);
+  });
+  it("keeps a single link as one entry", () => {
+    expect(parseLinks("https://a.com/x")).toEqual(["https://a.com/x"]);
+    expect(parseLinks("   ")).toEqual([]);
+  });
+});
+
+describe("forEachLimit", () => {
+  it("visits every item and never exceeds the limit", async () => {
+    let inFlight = 0;
+    let peak = 0;
+    const seen: number[] = [];
+    await forEachLimit([1, 2, 3, 4, 5], 2, async (n) => {
+      inFlight++;
+      peak = Math.max(peak, inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      seen.push(n);
+      inFlight--;
+    });
+    expect(seen.sort()).toEqual([1, 2, 3, 4, 5]);
+    expect(peak).toBe(2);
   });
 });

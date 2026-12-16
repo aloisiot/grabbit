@@ -40,7 +40,7 @@ export const fr: Messages = {
     addedOne: (title) => `« ${title} » ajouté à la file.`,
     addedMany: (n, title) => `${plural(n, { one: "# élément ajouté", other: "# éléments ajoutés" })} depuis « ${title} » à la file.`,
     emptyTitle: "Collez un lien pour commencer",
-    emptyBody: "YouTube et des centaines d’autres sites. Vidéos, playlists et chaînes fonctionnent.",
+    emptyBody: "YouTube et des centaines d’autres sites. Vidéos, playlists et chaînes fonctionnent. Collez plusieurs liens, un par ligne, pour tout récupérer d’un coup.",
     upTo: (h) => `jusqu’à ${h}p`,
     oneVideo: "1 vidéo",
     download: "Télécharger",
@@ -56,6 +56,10 @@ export const fr: Messages = {
     noMatch: (q) => `Aucun titre ne correspond à « ${q} ».`,
     nothingSelected: "Aucune sélection",
     items: (n) => plural(n, { one: "# élément", other: "# éléments" }),
+    links: (n) => plural(n, { one: "# lien", other: "# liens" }),
+    linksRead: (done, total) => `${done} sur ${total} lus`,
+    playlist: "Playlist",
+    addedBatch: (n) => `${plural(n, { one: "# élément ajouté", other: "# éléments ajoutés" })} à la file.`,
   },
 
   options: {
