@@ -40,7 +40,7 @@ export const es: Messages = {
     addedOne: (title) => `Se añadió “${title}” a la cola.`,
     addedMany: (n, title) => `Se ${plural(n, { one: "añadió # elemento", other: "añadieron # elementos" })} de “${title}” a la cola.`,
     emptyTitle: "Pega un enlace para empezar",
-    emptyBody: "YouTube y cientos de sitios más. Funcionan vídeos, listas y canales.",
+    emptyBody: "YouTube y cientos de sitios más. Funcionan vídeos, listas y canales. Pega varios enlaces, uno por línea, para descargarlos todos a la vez.",
     upTo: (h) => `hasta ${h}p`,
     oneVideo: "1 vídeo",
     download: "Descargar",
@@ -56,6 +56,10 @@ export const es: Messages = {
     noMatch: (q) => `Ningún título coincide con “${q}”.`,
     nothingSelected: "Nada seleccionado",
     items: (n) => plural(n, { one: "# elemento", other: "# elementos" }),
+    links: (n) => plural(n, { one: "# enlace", other: "# enlaces" }),
+    linksRead: (done, total) => `${done} de ${total} leídos`,
+    playlist: "Lista",
+    addedBatch: (n) => `Se ${plural(n, { one: "añadió # elemento", other: "añadieron # elementos" })} a la cola.`,
   },
 
   options: {

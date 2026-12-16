@@ -43,7 +43,7 @@ export const en = {
     addedOne: (title: string) => `Added “${title}” to the queue.`,
     addedMany: (n: number, title: string) => `Added ${plural(n, { one: "# item", other: "# items" })} from “${title}” to the queue.`,
     emptyTitle: "Paste a link to get started",
-    emptyBody: "YouTube and hundreds of other sites. Videos, playlists and channels all work.",
+    emptyBody: "YouTube and hundreds of other sites. Videos, playlists and channels all work. Paste several links, one per line, to grab them all at once.",
     upTo: (h: number) => `up to ${h}p`,
     oneVideo: "1 video",
     download: "Download",
@@ -59,6 +59,10 @@ export const en = {
     noMatch: (q: string) => `No titles match “${q}”.`,
     nothingSelected: "Nothing selected",
     items: (n: number) => plural(n, { one: "# item", other: "# items" }),
+    links: (n: number) => plural(n, { one: "# link", other: "# links" }),
+    linksRead: (done: number, total: number) => `${done} of ${total} read`,
+    playlist: "Playlist",
+    addedBatch: (n: number) => `Added ${plural(n, { one: "# item", other: "# items" })} to the queue.`,
   },
 
   options: {

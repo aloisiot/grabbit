@@ -78,3 +78,25 @@ export const STANDARD_HEIGHTS = [2160, 1440, 1080, 720, 480, 360];
 export function looksLikeUrl(text: string): boolean {
   return /^https?:\/\/\S+\.\S+/i.test(text.trim());
 }
+
+/** Splits pasted text into links, one per line: blanks dropped, duplicates kept once, order kept. */
+export function parseLinks(text: string): string[] {
+  const seen = new Set<string>();
+  for (const line of text.split(/\r?\n/)) {
+    const link = line.trim();
+    if (link) seen.add(link);
+  }
+  return [...seen];
+}
+
+/** Runs `fn` over `items` with at most `limit` calls in flight. */
+export async function forEachLimit<T>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<void>): Promise<void> {
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      await fn(items[i], i);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+}

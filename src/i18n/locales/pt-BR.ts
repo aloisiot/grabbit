@@ -40,7 +40,7 @@ export const ptBR: Messages = {
     addedOne: (title) => `“${title}” foi adicionado à fila.`,
     addedMany: (n, title) => `${plural(n, { one: "# item adicionado", other: "# itens adicionados" })} de “${title}” à fila.`,
     emptyTitle: "Cole um link para começar",
-    emptyBody: "YouTube e centenas de outros sites. Vídeos, playlists e canais funcionam.",
+    emptyBody: "YouTube e centenas de outros sites. Vídeos, playlists e canais funcionam. Cole vários links, um por linha, para baixar todos de uma vez.",
     upTo: (h) => `até ${h}p`,
     oneVideo: "1 vídeo",
     download: "Baixar",
@@ -56,6 +56,10 @@ export const ptBR: Messages = {
     noMatch: (q) => `Nenhum título corresponde a “${q}”.`,
     nothingSelected: "Nada selecionado",
     items: (n) => plural(n, { one: "# item", other: "# itens" }),
+    links: (n) => plural(n, { one: "# link", other: "# links" }),
+    linksRead: (done, total) => `${done} de ${total} lidos`,
+    playlist: "Playlist",
+    addedBatch: (n) => `${plural(n, { one: "# item adicionado", other: "# itens adicionados" })} à fila.`,
   },
 
   options: {
